@@ -2,9 +2,20 @@
 
 Teams building internal dashboards in Blazor often ship charts that screen readers ignore, colours that fail contrast, and meaningless axis ticks. This library provides a dependency-free, accessible SVG chart renderer that enforces WCAG 2.2 contrast, computes human-readable axis ticks, provides HTML table fallbacks, and filters datasets without JavaScript interop.
 
+## Scope and integration
+
+This is the logic core: it depends on nothing, Blazor included, and returns markup as strings. In a Razor component,
+render it with `@((MarkupString)ChartRenderer.RenderSvg(spec))`. It ships no Razor components and it has not been
+tested inside a Blazor application.
+
 ## Installation
 
-Add the `Trysac.BlazorDashboardKit` NuGet package to your .NET 10+ project.
+The package is not on NuGet yet. Reference the project from the source (.NET 10 or newer):
+
+```bash
+git clone https://github.com/Trysac/u930-blazor-dashboard-kit
+dotnet add <your-project>.csproj reference u930-blazor-dashboard-kit/src/Library.csproj
+```
 
 ## Usage
 
